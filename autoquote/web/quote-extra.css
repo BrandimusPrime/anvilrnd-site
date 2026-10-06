@@ -1,0 +1,10 @@
+.aq-est { margin: 14px auto 6px; max-width: 520px; text-align: left; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-solid); padding: 16px 18px; font: 500 .92rem/1.6 var(--mono); }
+.aq-est .price { font: 700 clamp(1.6rem, 5vw, 2.3rem)/1.1 var(--mono); color: var(--amber); margin: 4px 0 8px; }
+.aq-est .muted { font-size: .85rem; }
+.aq-est ul { margin: 8px 0 0; padding-left: 18px; }
+.aq-spin::after { content: "|"; display: inline-block; animation: aqspin .8s steps(4) infinite; color: var(--cyan); margin-left: 6px; }
+@keyframes aqspin { 0% { content: "|"; } 25% { content: "/"; } 50% { content: "-"; } 75% { content: "\\"; } }
+@media (prefers-reduced-motion: reduce) { .aq-spin::after { animation: none; content: "..."; } }
+.rate { width: 100%; border-collapse: collapse; font: 500 .88rem/1.5 var(--mono); margin-top: 6px; }
+.rate td { padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.rate td:last-child { text-align: right; color: var(--amber); }

@@ -1,0 +1,7 @@
+name = "anvil-mail"
+main = "worker.js"
+workers_dev = false
+compatibility_date = "2024-09-01"
+[vars]
+FORWARD_TO = "__ALERT_TO__"
+ALERT_WEBHOOK_ENABLED = "0"   # "1" = also ping the old bot webhook for each hello@ email (forward + auto-reply unchanged)

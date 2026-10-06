@@ -1,0 +1,25 @@
+/* Order tracking page. GENERATED from autoquote/web/track.css by v2-build.py. */
+#track { font: 500 1rem/1.6 var(--sans); }
+.t-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 8px; }
+.t-grid div { border: 1px solid var(--line); border-radius: 8px; background: var(--panel-solid); padding: 12px 14px; }
+.t-grid small { display: block; font: 600 .74rem/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.t-grid b { font: 600 .98rem/1.35 var(--mono); color: var(--text, #e6edf3); overflow-wrap: anywhere; }
+.t-h { font: 700 1rem/1.2 var(--mono); color: var(--cyan); margin: 26px 0 12px; letter-spacing: .04em; }
+.t-line { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.t-line li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; position: relative; padding: 0 0 18px; }
+.t-line li:not(:last-child)::before { content: ""; position: absolute; left: 10px; top: 20px; bottom: 0; width: 2px; background: var(--line); }
+.t-line li.done:not(:last-child)::before { background: var(--amber); }
+.t-line .dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); background: var(--panel-solid); margin-top: 1px; }
+.t-line li.done .dot { background: var(--amber); border-color: var(--amber); }
+.t-line li.cur .dot { background: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(63,224,255,.18); }
+.t-line b { font: 700 1rem/1.3 var(--mono); color: var(--text, #e6edf3); margin-right: 10px; }
+.t-line li.todo b { color: var(--muted); }
+.t-at { font: 500 .85rem/1.3 var(--mono); color: var(--muted); }
+.t-line li.cur .t-at { color: var(--cyan); }
+.t-sub { font: 500 .9rem/1.5 var(--mono); color: var(--text-2, #b4bfca); margin-top: 4px; }
+.t-sub a, .t-foot a { color: var(--amber); }
+.t-cfg { font: 500 .92rem/1.5 var(--mono); margin: 0 0 6px; }
+.t-parts { margin: 0; padding-left: 18px; font: 500 .9rem/1.6 var(--mono); color: var(--text-2, #b4bfca); }
+.t-foot { margin-top: 24px; color: var(--muted); font-size: .92rem; }
+.t-err { color: #ffb3ae; }
+.t-test { display: inline-block; font: 700 .78rem/1 var(--mono); color: #111; background: var(--amber); padding: 6px 10px; border-radius: 6px; margin: 0 0 14px; }

@@ -1,0 +1,19 @@
+# Pages project "anvilrnd" config. Lives in /workspace/architect/deploy (with functions/) so the standard deploy keeps /api/quote.
+# Source copy: /workspace/architect/quote-api. Static files: /workspace/architect/anvil-site-v2.
+name = "anvilrnd"
+pages_build_output_dir = "../anvil-site-v2"
+compatibility_date = "2024-09-01"
+
+[[durable_objects.bindings]]
+name = "QUOTE_STORE"
+class_name = "QuoteStore"
+script_name = "anvil-quote-store"
+
+[[services]]
+binding = "MAILER"
+service = "anvil-quote-mail"
+
+# Private R2 bucket for quote file bytes (<quoteId>/<filename>). Standard class; lifecycle rule "delete-after-90d"; no r2.dev/public access.
+[[r2_buckets]]
+binding = "QUOTE_FILES"
+bucket_name = "anvil-quotes"

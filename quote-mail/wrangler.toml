@@ -1,0 +1,10 @@
+# Internal-only Worker: sends the Anvil quote inbox alert. No public URL (workers_dev=false, no routes);
+# only callable from the anvilrnd Pages Function through the MAILER service binding.
+name = "anvil-quote-mail"
+main = "worker.js"
+workers_dev = false
+compatibility_date = "2024-09-01"
+
+[[send_email]]
+name = "ALERT"
+destination_address = "__ALERT_TO__"

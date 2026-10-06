@@ -1,0 +1,1 @@
+{"name":"anvil-viewer","private":true,"version":"1.0.0","scripts":{"build":"esbuild viewer.js --bundle --minify --format=iife --target=es2019 --legal-comments=eof --outfile=../anvil-site-v2/js/viewer.js"},"dependencies":{"esbuild":"^0.25.12","three":"^0.186.1"}}

@@ -1,0 +1,46 @@
+# --- secrets / local config (never commit) ---
+.env
+.env.*
+*.env
+.dev.vars
+.dev.vars.*
+.config/
+config/anvil/
+**/.config/anvil/
+*.pem
+*.key
+# --- tooling ---
+node_modules/
+.wrangler/
+.npm/
+__pycache__/
+*.pyc
+# --- backups ---
+*.bak*
+backups/
+shots/
+# --- logs / runtime state ---
+*.log
+*.pid
+autoquote/jobs/
+autoquote/work/
+# --- quote / customer data and uploads ---
+uploads/
+quote-data/
+quote-store-data/
+*.quote.json
+customer-data/
+# --- generated site output (rebuild with: python3 v2-build.py); static assets below are tracked ---
+anvil-site-v2/**
+!anvil-site-v2/
+!anvil-site-v2/apple-touch-icon.png
+!anvil-site-v2/favicon.ico
+!anvil-site-v2/css/
+!anvil-site-v2/css/site.css
+!anvil-site-v2/js/
+!anvil-site-v2/js/site.js
+!anvil-site-v2/js/viewer.js
+!anvil-site-v2/img/
+!anvil-site-v2/img/**
+!anvil-site-v2/models/
+!anvil-site-v2/models/**

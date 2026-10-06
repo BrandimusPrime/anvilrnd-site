@@ -1,0 +1,69 @@
+{
+  "_doc": "Anvil R&D instant-quote pricing rule (Bambu H2S, 0.4 hardened nozzle). worker.py reads this file on every job (no restart needed for price edits); rebuild + deploy the site after editing. rush_pct = Rush (within 24h) surcharge on the print subtotal (after discount/minimum, before shipping). Prices updated 2026-10-05 (Brandon). Sources: SOURCES.md",
+  "currency": "usd",
+  "materials": {
+    "PETG-BLACK": {
+      "label": "Black PETG",
+      "profile": "PETG",
+      "per_gram": 0.08
+    },
+    "PETG-WHITE": {
+      "label": "White PETG",
+      "profile": "PETG",
+      "per_gram": 0.08
+    },
+    "PETGCF-BLACK": {
+      "label": "Black PETG-CF",
+      "profile": "PETG-CF",
+      "per_gram": 0.12
+    },
+    "PPA-GF": {
+      "label": "PPA-GF",
+      "profile": "PPA-GF",
+      "per_gram": 0.2
+    },
+    "PLA-BURNT-TI": {
+      "label": "Burnt Titanium PLA",
+      "profile": "PLA-BT",
+      "per_gram": 0.08
+    }
+  },
+  "machine_per_hour": 1.5,
+  "per_part_setup": 0.0,
+  "min_order": 8.0,
+  "qty_discounts": [
+    [
+      25,
+      0.1
+    ],
+    [
+      10,
+      0.05
+    ]
+  ],
+  "ship_flat": 11.0,
+  "options": {
+    "infill": [
+      10,
+      15,
+      20,
+      40,
+      60,
+      100
+    ],
+    "layer_height": [
+      "0.12",
+      "0.16",
+      "0.20",
+      "0.28"
+    ],
+    "walls": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "qty_max": 500
+  },
+  "rush_pct": 0.5
+}
