@@ -1914,6 +1914,53 @@ downloads = page_hero("~/downloads", "ls ./stl", "Digital files &middot; coming 
 pages["downloads.html"] = page("downloads.html", "STL Downloads (Coming Soon) | Anvil R&amp;D",
     "Digital STL downloads from Anvil R&amp;D are coming soon.", "~/downloads", downloads, None, url="/downloads")
 
+# ======== QUOTES PAUSED (2026-10-30, Brandon) ========
+# Single switch: ANVIL_QUOTES_PAUSED=0 (or set the default below to "0") restores instant quotes exactly as before.
+QUOTES_PAUSED = os.environ.get("ANVIL_QUOTES_PAUSED", "1") == "1"
+if QUOTES_PAUSED:
+    import re as _re
+    _MAIL = f'href="{QUOTE}"'
+    _SUBS = [
+        ('live price list on <a href="/quote">/quote</a>', 'live price list'),
+        ('href="/quote"', _MAIL),
+        ('Get an instant quote', 'Email us for a quote'),
+        ('Start an instant quote', 'Email us for a quote'),
+        ('Have a 3D file? Get an instant quote', 'Have a 3D file? Email us for a quote'),
+        ('Instant quotes online.', 'Quotes by email.'),
+        ('<span class="ok">instant quotes online</span>', '<span class="a">quotes by email</span>'),
+        ('Instant 3D print quotes &middot; Fernley, NV', '3D print quotes &middot; Fernley, NV'),
+        ('Get a real price, <span class="hl">instantly.</span>', 'Get a real price <span class="hl">by email.</span>'),
+        ('<span class="hl">Instant quote.</span>', '<span class="hl">Quote by email.</span>'),
+        ('Instant price online, usually within a minute.', f'Instant quotes are paused; email {EMAIL} for a quote.'),
+        ('instant-quote price', 'quote price'),
+        ('Instant 3D Printing Quotes in Fernley, NV', '3D Printing Quotes in Fernley, NV'),
+        ('<b>Instant estimate</b>', '<b>By email</b>'),
+        ('Instant estimate', 'Quote by email'),
+        ('instant quote', 'email quote'),
+    ]
+    _NOTE = f'Instant quotes are paused. Email <a href="mailto:{EMAIL}">{EMAIL}</a> for a quote.'
+    _paused = page_hero("~/quote", "./quote --paused", "Quotes &middot; Fernley, NV", "Instant quotes are <span class=\"hl\">paused.</span>",
+        f"Email {EMAIL} for a quote.") + f"""
+    <section class="section" style="padding-top:20px"><div class="wrap"><p>{_NOTE} Attach your STL, 3MF, STEP, or OBJ file (or a download link for big files).</p>
+    <div class="actions"><a class="btn btn-primary" {_MAIL}>Email us for a quote</a> <a class="btn btn-ghost" href="/contact">Contact</a></div></div></section>"""
+    pages["quote.html"] = page("quote.html", "Quotes by email | Anvil R&amp;D", "Instant quotes are paused. Email hello@anvilrnd.com for a quote.", "~/quote", _paused, "/custom", url="/quote")
+    for _n in list(pages):
+        _h = pages[_n]
+        for a, b in _SUBS: _h = _h.replace(a, b)
+        _h = _re.sub(r'(get|and get|gives|shows?|for) an? (slicer-based )?instant (price|estimate)[^<."]*', 'get a quote by email', _h)
+        _h = _re.sub(r'(Custom prints: |&mdash; )?[Ii]nstant price, usually within a minute', lambda m: (m.group(1) or '') + 'quotes by email', _h)
+        _h = _h.replace('Instant print quote', 'Print quote by email')
+        for a, b in [('Upload it on the <a ', 'Email it via the <a '), ('quote page</a> (up to 25 MB per file), or email it', 'quote email</a>, or send it'),
+                     ('The quote page slices your file and get a quote by email.', 'Email us your file and we reply with a quote.'),
+                     ('on the quote page for +', 'in your quote email for +'),
+                     ('Upload &amp; pick settings', 'Email your file &amp; settings'),
+                     ('Upload a 3D file. Get a real price', 'Email a 3D file. Get a real price'),
+                     ('Upload your 3D file get a quote', 'Email your 3D file to get a quote'),
+                     ('(STL, 3MF, STEP, or OBJ) get a quote', '(STL, 3MF, STEP, or OBJ) to get a quote'),
+                     ('Upload your STL', 'Email your STL'), ('Upload your 3D file', 'Email your 3D file'), ('Upload your file', 'Email your file')]:
+            _h = _h.replace(a, b)
+        pages[_n] = _h
+# ======== /QUOTES PAUSED ========
 for name, html in pages.items():
     (OUT / name).parent.mkdir(parents=True, exist_ok=True)
     (OUT / name).write_text(html)
@@ -1921,7 +1968,7 @@ for name, html in pages.items():
 
 # ---------------- robots / sitemap / headers ----------------
 today = datetime.date.today().isoformat()
-urls = ["/", "/custom"] + (["/quote"] if QUOTE_PAGE else []) + ["/design", "/club", "/shop", "/contact"] + [f"/shop/{pr['slug']}" for pr in PRODUCTS]
+urls = ["/", "/custom"] + (["/quote"] if QUOTE_PAGE and not QUOTES_PAUSED else []) + ["/design", "/club", "/shop", "/contact"] + [f"/shop/{pr['slug']}" for pr in PRODUCTS]
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
